@@ -36,20 +36,19 @@ function App() {
       }
 
      
-      const images = {
+            const images = {
         "Cooking": "/cooking.jpeg",
         "Sewing / Tailoring": "/tailoring.jpeg",
-        "Tuitions": "/tuition.jpeg",
-        "Music Vocal": "/women.jpeg",
-        "Instrumental Music": "/women.jpeg",
-        "Business Setup Counselling": "/women.jpeg",
-        "Computers / AI for Everyone": "/women.jpeg",
-        "Events": "/women.jpeg",
+        "Tuitions": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600",
+        "Music Vocal": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600",
+        "Instrumental Music": "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600",
+        "Business Setup Counselling": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600",
+        "Computers / AI for Everyone": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600",
+        "Events": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600",
         "Mehndi": "/mehndi.jpg",
-        "Beauty": "/mehndi.jpg",
+        "Beauty": "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600",
         "Snacks & Pickles": "/pickles.jpg"
       }
-
       const icons = {
         "Cooking": <FaUtensils key="1" />,
         "Sewing / Tailoring": <FaCut key="2" />,
