@@ -1,5 +1,7 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { FaUtensils, FaHandSparkles, FaCut, FaBookOpen, FaCookieBite, FaHeart, FaPhoneAlt, FaWhatsapp } from "react-icons/fa"
+import { supabase } from "./supabaseClient";
+import "./App.css";
 
 const green = "#064E3B", dark = "#043B2D", gold = "#B9975B", beige = "#FAF6EE", cream = "#F3EAD8"
 const serif = "'Playfair Display', serif"
@@ -12,25 +14,113 @@ const link = { marginRight: "24px", color: "#1E293B", textDecoration: "none" }
 function App() {
   const [page, setPage] = useState("home")
   const [name, setName] = useState("")
-  const [book, setBook] = useState({ name: "", mobile: "", service: "Tiffin & Food", area: "", date: "" })
-  const services = [
-    ["/cooking.jpeg", <FaUtensils key="1" />, "Tiffin & Food", "Homely tiffins & meals nearby.", "₹300 - ₹800 /day"],
-    ["/mehndi.jpg", <FaHandSparkles key="2" />, "Beauty & Mehndi", "Makeup & mehndi at home.", "₹400 - ₹1,500 /service"],
-    ["/tailoring.jpeg", <FaCut key="3" />, "Tailoring", "Blouse & dress stitching.", "₹250 - ₹600 /piece"],
-    ["/tuition.jpg", <FaBookOpen key="4" />, "Tuition", "Classes for KG to 10th.", "₹200 - ₹500 /hour"],
-    ["/pickles.jpg", <FaCookieBite key="5" />, "Snacks & Pickles", "Homemade snacks & pickles.", "₹200 - ₹600 /order"],
-    ["/eldercare.jpg", <FaHeart key="6" />, "Elder Care", "Care & companionship at home.", "₹400 - ₹800 /day"],
-  ]
+  const [mobile, setMobile] = useState("")
+  const [skill, setSkill] = useState("")
+  const [area, setArea] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [book, setBook] = useState({ name: "", mobile: "", service: "Cooking", area: "", date: "" })
+  const [services, setServices] = useState([])
+
+  useEffect(() => {
+    async function loadServices() {
+      const { data, error } = await supabase
+        .from("services")
+        .select("*")
+        .eq("is_active", true)
+        .order("id")
+
+      if (error) {
+        alert("Services error: " + error.message)
+        console.log(error)
+        return
+      }
+
+     
+      const images = {
+        "Cooking": "/cooking.jpeg",
+        "Sewing / Tailoring": "/tailoring.jpeg",
+        "Tuitions": "/tuition.jpeg",
+        "Music Vocal": "/women.jpeg",
+        "Instrumental Music": "/women.jpeg",
+        "Business Setup Counselling": "/women.jpeg",
+        "Computers / AI for Everyone": "/women.jpeg",
+        "Events": "/women.jpeg",
+        "Mehndi": "/mehndi.jpg",
+        "Beauty": "/mehndi.jpg",
+        "Snacks & Pickles": "/pickles.jpg"
+      }
+
+      const icons = {
+        "Cooking": <FaUtensils key="1" />,
+        "Sewing / Tailoring": <FaCut key="2" />,
+        "Tuitions": <FaBookOpen key="3" />,
+        "Music Vocal": <FaHeart key="4" />,
+        "Instrumental Music": <FaHeart key="5" />,
+        "Business Setup Counselling": <FaHeart key="6" />,
+        "Computers / AI for Everyone": <FaBookOpen key="7" />,
+        "Events": <FaHandSparkles key="8" />,
+        "Mehndi": <FaHandSparkles key="9" />,
+        "Beauty": <FaHandSparkles key="10" />,
+        "Snacks & Pickles": <FaCookieBite key="11" />
+      }
+
+      setServices(data.map(s => [
+        images[s.name] || "/cooking.jpeg",
+        icons[s.name] || <FaHeart key={s.id} />,
+        s.name,
+        s.description || "",
+        s.min_price == s.max_price
+          ? "₹" + s.min_price + " onwards"
+          : "₹" + s.min_price + " - ₹" + s.max_price + " /" + s.unit.replace("per ", "")
+      ]))
+    }
+
+    loadServices()
+  }, [])
+
+  async function handleJoin() {
+    if (!name || !mobile || !skill || !area) {
+      alert("Please fill all details")
+      return
+    }
+    setLoading(true)
+    const { error } = await supabase
+      .from("registrations")
+      .insert([{
+        full_name: name,
+        phone: mobile,
+        service_interest: skill,
+        area: area,
+        status: "new"
+      }])
+    setLoading(false)
+    if (error) {
+      alert("Error: " + error.message)
+      console.log(error)
+      return
+    }
+    alert("Welcome " + name + "! Registration successful. Gruha Sakhi will call you soon.")
+    setName("")
+    setMobile("")
+    setSkill("")
+    setArea("")
+    setPage("home")
+  }
 
   if (page === "earn") return (
     <div style={{ fontFamily: "Poppins", background: beige, minHeight: "100vh", textAlign: "center", padding: "55px 20px", color: "#334155" }}>
       <h1 style={{ color: green, fontFamily: serif, fontSize: "44px", marginBottom: "5px" }}>Join Gruha Sakhi</h1>
       <p style={{ color: gold, letterSpacing: "2px", fontSize: "13px", fontWeight: "600" }}>YOUR SKILL. YOUR HOME. YOUR INCOME.</p>
-      <input placeholder="Your Name" onChange={e => setName(e.target.value)} style={input} />
-      <input placeholder="Mobile Number" style={input} />
-      <select style={input}><option>Select Your Skill</option>{services.map(s => <option key={s[2]}>{s[2]}</option>)}</select>
-      <input placeholder="Your Area / Colony" style={input} />
-      <button onClick={() => alert("Welcome " + name + "! Registration successful.")} style={{ ...btn, marginTop: "12px" }}>Register Free →</button><br />
+      <input placeholder="Your Name" value={name} onChange={e => setName(e.target.value)} style={input} />
+      <input placeholder="Mobile Number" value={mobile} onChange={e => setMobile(e.target.value)} style={input} />
+      <select value={skill} onChange={e => setSkill(e.target.value)} style={input}>
+        <option value="">Select Your Skill</option>
+        {services.map(s => <option key={s[2]} value={s[2]}>{s[2]}</option>)}
+      </select>
+      <input placeholder="Your Area / Colony" value={area} onChange={e => setArea(e.target.value)} style={input} />
+      <button onClick={handleJoin} disabled={loading} style={{ ...btn, marginTop: "12px" }}>
+        {loading ? "Submitting..." : "Register Free →"}
+      </button><br />
       <button onClick={() => setPage("home")} style={{ marginTop: "16px", background: "none", border: "none", color: green, cursor: "pointer", fontFamily: "Poppins" }}>← Back to Home</button>
     </div>
   )
@@ -41,8 +131,8 @@ function App() {
       <p style={{ color: gold, letterSpacing: "2px", fontSize: "13px", fontWeight: "600" }}>TRUSTED SAKHI, NEAR YOUR HOME</p>
       <input placeholder="Your Name" onChange={e => setBook({ ...book, name: e.target.value })} style={input} />
       <input placeholder="Mobile Number" onChange={e => setBook({ ...book, mobile: e.target.value })} style={input} />
-      <select onChange={e => setBook({ ...book, service: e.target.value })} style={input}>
-        {services.map(s => <option key={s[2]}>{s[2]}</option>)}
+      <select value={book.service} onChange={e => setBook({ ...book, service: e.target.value })} style={input}>
+        {services.map(s => <option key={s[2]} value={s[2]}>{s[2]}</option>)}
       </select>
       <input placeholder="Your Area / Colony" onChange={e => setBook({ ...book, area: e.target.value })} style={input} />
       <input type="date" onChange={e => setBook({ ...book, date: e.target.value })} style={input} />
@@ -154,7 +244,7 @@ function App() {
         <p>Real skills, real income, right from home.</p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "18px", marginTop: "32px" }}>
           {[
-            ["/cooking.jpeg", "Lakshmi Garu", "Tiffin & Food, Hyderabad", "I cook for 8 families near my home. I earn without leaving my children."],
+            ["/cooking.jpeg", "Lakshmi Garu", "Cooking, Hyderabad", "I cook for 8 families near my home. I earn without leaving my children."],
             ["/mehndi.jpg", "Priya Garu", "Mehndi Artist, Secunderabad", "In wedding season I get bookings every week through Gruha Sakhi."],
             ["/tailoring.jpeg", "Anitha Garu", "Tailoring, Kukatpally", "My stitching skill became my income. Now I support my family proudly."],
           ].map(x => (

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gruha Sakhi</string>
+    <string name="title_activity_main">Gruha Sakhi</string>
+    <string name="package_name">com.gruhasakhi.app</string>
+    <string name="custom_url_scheme">com.gruhasakhi.app</string>
+</resources>
