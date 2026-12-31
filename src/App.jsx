@@ -35,8 +35,7 @@ function App() {
         return
       }
 
-     
-            const images = {
+      const images = {
         "Cooking": "/cooking.jpeg",
         "Sewing / Tailoring": "/tailoring.jpeg",
         "Tuitions": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600",
@@ -176,16 +175,16 @@ function App() {
 
       <section style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "45px", padding: "55px 7%", background: "linear-gradient(135deg,#FFFDF8," + cream + ")" }}>
         <div style={{ flex: "1 1 420px" }}>
-          <span style={{ border: "1px solid " + gold, color: green, padding: "8px 18px", borderRadius: "25px", fontSize: "12px", letterSpacing: "2px", fontWeight: "600" }}>BY HOMEMAKERS, FOR HOMEMAKERS</span>
+          <span style={{ border: "1px solid " + gold, color: green, padding: "8px 18px", borderRadius: "25px", fontSize: "12px", letterSpacing: "2px", fontWeight: "600" }}>TRUSTED SERVICES, RIGHT FROM YOUR COLONY</span>
           <h1 style={{ fontFamily: serif, fontSize: "64px", lineHeight: 1.08, margin: "24px 0 14px", fontWeight: "600", color: green }}>
             Your Skill.<br />Your Home.<br /><span style={{ color: gold, fontStyle: "italic" }}>Your Income.</span>
           </h1>
           <p style={{ fontSize: "17px", lineHeight: 1.7, maxWidth: "520px" }}>
-            A warm, trusted community helping homemakers earn a dignified income from home with flexible work, local customers and full support. No investment needed.
+            Turn your cooking, stitching, teaching and talent into weekly income, right from your home and your own colony. No investment. No travelling. Only respect and earning.
           </p>
           <button onClick={() => setPage("earn")} style={btn}>I Want to Earn →</button>
           <button onClick={() => setPage("book")} style={{ background: "transparent", color: green, padding: "13px 26px", border: "1px solid " + gold, borderRadius: "30px", fontWeight: "600", marginLeft: "12px", cursor: "pointer", fontFamily: "Poppins" }}>I Want to Book</button>
-          <p style={{ marginTop: "24px" }}><span style={{ color: gold }}>★★★★★</span> <b>Loved by 12,000+ Women</b><br /><small>Across Telangana & AP</small></p>
+          <p style={{ marginTop: "24px" }}><span style={{ color: gold }}>★★★★★</span> <b>Verified Sakhis ✓ Fair Prices ✓ Pay by UPI ✓</b><br /><small>Rated by Customers, Across Telangana & AP</small></p>
         </div>
         <div style={{ flex: "1 1 450px", maxWidth: "680px" }}>
           <img src="/women.jpeg" alt="Group of women" style={{ width: "100%", height: "420px", objectFit: "cover", display: "block", borderRadius: "220px 220px 24px 24px", border: "4px solid " + gold, boxShadow: "0 18px 38px rgba(6,78,59,0.25)" }} />
